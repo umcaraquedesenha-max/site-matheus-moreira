@@ -762,6 +762,7 @@ p:last-child { margin-bottom: 0; }
   padding-block: clamp(56px, 8vw, 96px);
 }
 
+.cta__inner h2 { margin-bottom: 18px; }
 .cta__inner .lead { color: rgba(0, 0, 0, 0.7); }
 
 .cta__actions {
@@ -912,4 +913,286 @@ p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* ==========================================================
+   Liquid glass: superficies translucidas com blur e brilho
+   sobre manchas amarelas desfocadas. Regras no fim do arquivo
+   para sobrescrever as superficies solidas acima.
+   ========================================================== */
+
+:root {
+  --glass-blur: 22px;
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.34));
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 1px 1px rgba(0, 0, 0, 0.03),
+    0 14px 36px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  --glass-dark-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  --glass-dark-border: rgba(255, 255, 255, 0.18);
+  --glass-dark-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 36px rgba(0, 0, 0, 0.35);
+  --glass-yellow-bg: linear-gradient(135deg, rgba(242, 194, 48, 0.96), rgba(242, 194, 48, 0.72));
+}
+
+/* fundo: manchas amarelas fixas, atras de todo o conteudo */
+.blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blobs i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(242, 194, 48, 0.75), rgba(242, 194, 48, 0) 70%);
+  filter: blur(40px);
+}
+.blobs i:nth-child(1) { width: 52vw; height: 52vw; top: -18vw; left: -14vw; }
+.blobs i:nth-child(2) { width: 44vw; height: 44vw; top: 22vh; right: -16vw; opacity: 0.8; }
+.blobs i:nth-child(3) { width: 40vw; height: 40vw; bottom: -12vw; left: 18vw; opacity: 0.7; }
+.blobs i:nth-child(4) { width: 26vw; height: 26vw; top: 58vh; left: 38vw; opacity: 0.5; }
+
+/* secoes claras ficam transparentes para o fundo aparecer atraves do vidro */
+.hero, .section:not(.section--dark) { background: transparent; }
+.section--dim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(244, 243, 239, 0.55));
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* navegacao */
+.nav {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+}
+.nav.is-scrolled { border-bottom-color: rgba(255, 255, 255, 0.9); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.05); }
+
+/* botoes */
+.btn {
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+.btn--primary {
+  background: var(--glass-yellow-bg);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 6px rgba(160, 120, 0, 0.18),
+    0 10px 26px rgba(242, 194, 48, 0.35);
+}
+.btn--primary:hover {
+  background: linear-gradient(135deg, rgba(242, 194, 48, 1), rgba(217, 169, 20, 0.9));
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.btn--ghost {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.btn--ghost:hover { background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6)); color: var(--ink); }
+.btn--dark {
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.92), rgba(0, 0, 0, 0.8));
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 26px rgba(0, 0, 0, 0.2);
+}
+.btn--dark:hover { background: linear-gradient(135deg, rgba(40, 40, 40, 0.95), rgba(10, 10, 10, 0.9)); }
+
+/* hero */
+.hero__kicker {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+.hero__disc {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 232, 150, 0.95), rgba(242, 194, 48, 0.85) 60%, rgba(242, 194, 48, 0.6));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 20px 50px rgba(242, 194, 48, 0.35);
+}
+.hero__disc::after { border-color: rgba(255, 255, 255, 0.7); opacity: 1; }
+.hero__photo {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+.hero__badge {
+  background: var(--glass-dark-bg), rgba(0, 0, 0, 0.72);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--glass-dark-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+
+/* faixa de credenciais: cartoes de vidro sobre preto */
+.creds { padding-block: 28px; }
+.creds__list { gap: 14px; }
+.creds__item,
+.creds__item:first-child,
+.creds__item:nth-child(odd) {
+  padding: 22px 22px;
+  border: 1px solid var(--glass-dark-border);
+  border-radius: 16px;
+  background: var(--glass-dark-bg);
+  box-shadow: var(--glass-dark-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* areas de atuacao: paineis de vidro */
+.areas { gap: 16px; border-top: 0; }
+.area,
+.area:nth-child(odd),
+.area:nth-child(even) {
+  padding: 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+.area__icon {
+  background: var(--glass-yellow-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 6px rgba(160, 120, 0, 0.18), 0 6px 16px rgba(242, 194, 48, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* como funciona */
+.step {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+.step::after {
+  background: var(--glass-yellow-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 14px rgba(242, 194, 48, 0.35);
+}
+
+/* sobre */
+.about__figure::before {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 232, 150, 0.95), rgba(242, 194, 48, 0.8));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 20px 50px rgba(242, 194, 48, 0.3);
+}
+.about__figure img { border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(0, 0, 0, 0.18); }
+.about__caption {
+  background: var(--glass-dark-bg), rgba(0, 0, 0, 0.72);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--glass-dark-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.about__list svg { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 3px 8px rgba(242, 194, 48, 0.35); }
+
+/* depoimentos */
+.quote {
+  background: var(--glass-dark-bg);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow: var(--glass-dark-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.quote__avatar { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 10px rgba(242, 194, 48, 0.35); }
+
+/* faq */
+.faq { border-top: 0; display: grid; gap: 12px; }
+.faq__item {
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 0 22px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+.faq__item summary { padding: 20px 0; }
+.faq__item summary::after {
+  background: var(--glass-yellow-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 10px rgba(242, 194, 48, 0.35);
+}
+
+/* cta final: amarelo com brilho de vidro */
+.cta {
+  background: linear-gradient(135deg, rgba(255, 228, 130, 1), rgba(242, 194, 48, 1) 55%, rgba(230, 180, 30, 1));
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+.cta__actions {
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+
+/* rodape */
+.footer__social a {
+  background: var(--glass-dark-bg);
+  border-color: var(--glass-dark-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* botao flutuante */
+.wa-float {
+  background: linear-gradient(135deg, rgba(60, 230, 130, 0.95), rgba(37, 211, 102, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 30px rgba(37, 211, 102, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* menu mobile: absoluto dentro da nav (backdrop-filter vira containing block) */
+@media (max-width: 860px) {
+  .nav__menu {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    bottom: auto;
+    height: calc(100dvh - 76px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 250, 230, 0.96));
+    border-top: 1px solid rgba(255, 255, 255, 0.9);
+  }
+  /* com o menu aberto a nav vira solida e o menu volta a ser fixed:
+     o backdrop-filter da nav impede o filho de cobrir a pagina */
+  body.menu-open .nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #fff;
+  }
+  .nav__menu.is-open {
+    position: fixed;
+    inset: 76px 0 0 0;
+    height: auto;
+    background: #fff;
+  }
+  .creds__item, .creds__item:first-child, .creds__item:nth-child(odd) { padding: 18px 20px; }
+  .area, .area:nth-child(odd), .area:nth-child(even) { padding: 20px; }
+  .blobs i { filter: blur(30px); }
+  .blobs i:nth-child(1) { width: 90vw; height: 90vw; top: -30vw; left: -30vw; }
+  .blobs i:nth-child(2) { width: 80vw; height: 80vw; }
+  .blobs i:nth-child(3) { width: 70vw; height: 70vw; }
+  .blobs i:nth-child(4) { display: none; }
+}
+
+@media (max-width: 480px) {
+  .creds__list { gap: 10px; }
+  .creds__item, .creds__item:first-child, .creds__item:nth-child(odd) { border-top: 1px solid var(--glass-dark-border); }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .blobs { display: none; }
 }
