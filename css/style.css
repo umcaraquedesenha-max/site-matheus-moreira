@@ -1196,3 +1196,14 @@ p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-transparency: reduce) {
   .blobs { display: none; }
 }
+
+/* ---------- Ajustes (revisão do cliente) ---------- */
+.creds__list { grid-template-columns: repeat(3, 1fr); }
+.section__head--stack { grid-template-columns: 1fr; gap: 12px; align-items: start; }
+.section__head--stack .lead { max-width: 40em; }
+@media (max-width: 860px) {
+  .creds__list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .creds__list { grid-template-columns: 1fr; }
+}
