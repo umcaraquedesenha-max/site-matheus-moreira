@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://umcaraquedesenha-max.github.io/site-matheus-moreira/sitemap.xml
