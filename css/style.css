@@ -1245,6 +1245,10 @@ p:last-child { margin-bottom: 0; }
   border-radius: 0;
   box-shadow: none;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.28));
+  /* a foto original corta o braço na borda esquerda: esmaece essa borda
+     para o braço "sumir" suavemente em vez de terminar numa linha reta */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.35) 5%, #000 17%);
+          mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.35) 5%, #000 17%);
 }
 .hero__badge { bottom: 28px; left: 0; }
 @media (max-width: 860px) {
@@ -1252,3 +1256,45 @@ p:last-child { margin-bottom: 0; }
   .hero__photo { width: min(100%, 440px); }
   .hero__badge { left: 8px; }
 }
+
+/* ---------- Clean: áreas e como funciona (dez/2026) ---------- */
+#atuacao .section__head, #como-funciona .section__head {
+  grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 12px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+#atuacao .lead, #como-funciona .lead { max-width: 32em; font-size: 1.05rem; }
+#atuacao .areas { grid-template-columns: repeat(3, 1fr); gap: 0; }
+#atuacao .area, #atuacao .area:nth-child(odd), #atuacao .area:nth-child(even) {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border-radius: 0; padding: 22px 20px; gap: 14px; align-items: center;
+}
+#atuacao .area__icon { width: 40px; height: 40px; flex: 0 0 40px; }
+#atuacao .area h3 { font-size: 1.15rem; margin: 0 0 2px; }
+#atuacao .area p { font-size: .92rem; margin: 0; opacity: .75; }
+#como-funciona .steps { gap: clamp(16px, 3vw, 40px); }
+#como-funciona .step {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  padding: 0; text-align: center;
+}
+#como-funciona .step p { opacity: .75; }
+#como-funciona .steps__cta { justify-content: center; }
+@media (max-width: 860px) { #atuacao .areas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { #atuacao .areas { grid-template-columns: 1fr; } }#como-funciona .step::after { display: none; }
+#como-funciona .step::before { color: var(--yellow); -webkit-text-stroke: 1.5px var(--black); margin-bottom: 10px; }
+
+/* ---------- Hero: foto completa (Gemini) em moldura arredondada ---------- */
+.hero__photo {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(0, 0, 0, 0.18);
+  filter: none;
+  -webkit-mask-image: none;
+          mask-image: none;
+  width: min(100%, 460px);
+}
+.hero__badge { bottom: 20px; left: -12px; }
