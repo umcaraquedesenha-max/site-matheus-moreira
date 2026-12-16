@@ -80,10 +80,14 @@
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target._head.classList.add('is-in'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.3 });
-    heads.forEach(function (h) { h.classList.add('mask-reveal'); io.observe(h); });
+    }, { threshold: 0.2 });
+    // observa o pai: o próprio título fica 100% recortado e nunca "intersecta"
+    heads.forEach(function (h) {
+      var box = h.parentElement; box._head = h;
+      h.classList.add('mask-reveal'); io.observe(box);
+    });
   }
 
   var year = document.getElementById('year');
