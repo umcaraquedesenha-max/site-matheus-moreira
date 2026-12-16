@@ -1298,3 +1298,80 @@ p:last-child { margin-bottom: 0; }
   width: min(100%, 460px);
 }
 .hero__badge { bottom: 20px; left: -12px; }
+/* =========================================================
+   10 detalhes de design (dez/2026)
+   Regra geral: toda animação ≤ 400ms (detalhe 10)
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-elastic: cubic-bezier(.34, 1.56, .64, 1);   /* 4) efeito elástico */
+}
+
+/* FAQ em duas colunas 3/3 */
+.faq--cols {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  align-items: start;
+}
+.faq__col { display: grid; gap: 12px; }
+@media (max-width: 860px) { .faq--cols { grid-template-columns: 1fr; } }
+.faq__item summary { font-size: clamp(18px, 1.6vw, 22px); min-height: 72px; padding: 16px 0; } /* 8) Fitts: alvo grande */
+
+/* 2) expandir o cartão: altura animada pelo JS + leve elevação */
+.faq__item {
+  transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), opacity 250ms ease, filter 250ms ease;
+}
+.faq__body { overflow: hidden; }
+.faq__item[open] { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0, 0, 0, .10); }
+
+/* 3) ícone com desfoque  +  4) elástico */
+.faq__item summary::after {
+  transition: transform 350ms var(--ease-elastic), background-color 200ms ease;
+}
+.faq__item.is-anim summary::after { animation: icon-blur 300ms ease; }
+@keyframes icon-blur {
+  0% { filter: blur(0); }
+  45% { filter: blur(3px); opacity: .6; }
+  100% { filter: blur(0); opacity: 1; }
+}
+
+/* 6) escurecer o fundo: com uma dúvida aberta, as outras recuam */
+.faq.has-open .faq__item:not([open]) { opacity: .5; filter: saturate(.6); }
+.faq.has-open .faq__item:not([open]):hover { opacity: 1; filter: none; }
+.menu-scrim {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(0, 0, 0, .35);
+  opacity: 0; pointer-events: none;
+  transition: opacity 250ms ease;
+}
+body.menu-open .menu-scrim { opacity: 1; pointer-events: auto; }
+
+/* 1) pulsar pra confirmar (cliques em botões) */
+.btn, .wa-float { position: relative; transition: transform 250ms var(--ease-elastic), background-color 160ms ease, color 160ms ease, box-shadow 200ms ease; }
+.btn:hover, .wa-float:hover { transform: translateY(-2px) scale(1.02); }
+.btn:active, .wa-float:active { transform: scale(.96); transition-duration: 80ms; }
+.is-pulse::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(242, 194, 48, .7);
+  animation: pulse-confirm 380ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes pulse-confirm { to { box-shadow: 0 0 0 14px rgba(242, 194, 48, 0); } }
+
+/* 5) revelar com máscara: títulos entram de baixo pra cima */
+.mask-reveal { clip-path: inset(0 0 100% 0); transform: translateY(12px); transition: clip-path 400ms var(--ease-out), transform 400ms var(--ease-out); }
+.mask-reveal.is-in { clip-path: inset(0 0 -10% 0); transform: none; }
+
+/* 7) uso frequente: navegação sem animação, resposta instantânea */
+.nav__menu a:not(.btn) { transition: none; }
+.nav__menu a:not(.btn) { padding: 10px 6px; } /* 8) Fitts */
+
+/* 8) Fitts: botão flutuante maior */
+.wa-float { width: 64px; height: 64px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mask-reveal { clip-path: none; transform: none; }
+  .is-pulse::before, .faq__item.is-anim summary::after { animation: none; }
+}
